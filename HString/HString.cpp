@@ -48,6 +48,21 @@ HString& HString::operator=(HString&& other)
 	return *this;
 }
 
+HString& HString::operator+(const HString& other)
+{
+	if (other.size_ + size_ > capacity_) {
+
+	}
+	else {
+		for (size_t i = size_; i <= size_ + other.size_; i++) {
+			data_[i] = other.data_[i - size_];
+		}
+		size_ += other.size_;
+		
+	}
+	return *this;
+}
+
 size_t HString::Getstringlen(const char* data)
 {
 	size_t len = 0;
@@ -84,3 +99,9 @@ void HString::Printstring()
 	std::cout << "data_=" << ' ' << data_ << '\n';
 }
 
+std::ostream& operator<<(std::ostream& os, const HString& other)
+{
+	os << other.data_;
+	return os;
+
+}

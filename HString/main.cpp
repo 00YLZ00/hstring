@@ -9,5 +9,8 @@ int main()
 
 	s2 = "111111";
 	s2.Printstring();
+	s2 = s2 + "222222";
+	s2.Printstring();
+	std::cout << s2;
 	return 0;
 }
